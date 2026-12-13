@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="color-scheme" content="dark">
+<title>Limiar</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>Limiar</h1>
+  <div class="top-actions">
+    <button id="btn-manage" class="ghost" aria-pressed="false">Organizar</button>
+    <label class="add">
+      + Adicionar
+      <input id="file-input" type="file" accept="audio/*,.mp3,.m4a" multiple hidden>
+    </label>
+  </div>
+</header>
+
+<main id="library">
+  <section id="continue" hidden></section>
+  <div id="shows"></div>
+  <section id="empty" class="empty" hidden>
+    <p class="big">Nenhum episódio ainda.</p>
+    <p>Toque em <b>+ Adicionar</b> e escolha os MP3 que chegaram pelo LocalSend ou pelo cabo.
+       Pode selecionar vários de uma vez. Eles são copiados para dentro do app, e os originais
+       podem ser apagados depois.</p>
+  </section>
+  <p id="storage" class="storage"></p>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+
+<section id="player" class="player" hidden aria-label="Tocando agora">
+  <button id="btn-close" class="ghost close" aria-label="Voltar à lista">&#8964;</button>
+  <div class="now">
+    <p id="p-show" class="p-show"></p>
+    <h2 id="p-title" class="p-title"></h2>
+  </div>
+
+  <div class="seek">
+    <input id="p-seek" type="range" min="0" max="1000" value="0" aria-label="Posição">
+    <div class="times"><span id="p-cur">0:00</span><span id="p-left">-0:00</span></div>
+  </div>
+
+  <div class="transport">
+    <button id="btn-back" class="round" aria-label="Voltar 30 segundos">&#8722;30</button>
+    <button id="btn-play" class="round play" aria-label="Tocar">&#9654;</button>
+    <button id="btn-fwd" class="round" aria-label="Avançar 30 segundos">+30</button>
+  </div>
+
+  <div class="sleep">
+    <p class="label">Desligar em</p>
+    <div id="sleep-options" class="chips">
+      <button data-min="0" class="chip on">Não</button>
+      <button data-min="15" class="chip">15 min</button>
+      <button data-min="30" class="chip">30</button>
+      <button data-min="45" class="chip">45</button>
+      <button data-min="60" class="chip">60</button>
+      <button data-min="90" class="chip">90</button>
+      <button data-min="-1" class="chip">Fim do episódio</button>
+    </div>
+    <p id="sleep-status" class="sleep-status"></p>
+  </div>
+
+  <label class="next-toggle"><input id="autonext" type="checkbox"> Tocar o próximo episódio ao terminar</label>
+</section>
+
+<audio id="audio" preload="auto"></audio>
+<script src="app.js"></script>
+</body>
+</html>
